@@ -1,0 +1,15 @@
+.git
+.env
+.env.*
+.venv
+node_modules
+.next
+test-results
+playwright-report
+homework-instructions
+eval/results
+tools/evals
+voice/*.mp3
+voice/clips
+**/__pycache__
+*.tsbuildinfo
