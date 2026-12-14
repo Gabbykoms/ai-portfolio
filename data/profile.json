@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "updatedAt": "2026-11-09",
+  "updatedAt": "2026-12-13",
   "person": {
     "name": "Gabriel Koomson",
     "summary": "Building systems, exploring performance, and applying AI to useful software.",
@@ -33,9 +33,9 @@
       ],
       "annotations": {
         "whatIsThis": "A C++20 matching venue and market participant, with order books, risk checks, TCP transport, and differential tests.",
-        "whyThisChoice": "Supports Gabriel\u2019s interests in systems and performance.",
-        "whatBreaks": "No real-money execution.",
-        "whatDidILearn": "Learning C++ and trading-system design."
+        "whyThisChoice": "Gabriel chose a trading system because it is high-stakes: decisions are directly rewarded or punished. He chose C++ for the low-level control it gives over performance.",
+        "whatBreaks": "No real-money execution. The Alpaca quote feed is separate from strategy and order execution. README benchmark tables contain placeholders; local figures have not been independently reproduced.",
+        "whatDidILearn": "How latency is measured and reported, and when a specialized structure such as a single-producer/single-consumer (SPSC) ring buffer is a better choice than a general-purpose queue."
       },
       "evidence": [
         {
@@ -46,7 +46,17 @@
         {
           "claim": "Personal contribution and assistance description",
           "sourceType": "owner_statement",
-          "reference": "Gabriel\u2019s portfolio interview, November 2026"
+          "reference": "Gabriel’s portfolio interview, November 2026"
+        },
+        {
+          "claim": "SPSC ring buffer in the transport layer",
+          "sourceType": "repository",
+          "reference": "https://github.com/Gabbykoms/Tick-to-trade/blob/main/transport/include/t2t/transport/spsc_ring.hpp"
+        },
+        {
+          "claim": "Reasons for the project and language, and what Gabriel learned",
+          "sourceType": "owner_statement",
+          "reference": "Gabriel’s portfolio interview, December 2026"
         }
       ],
       "metrics": [],
@@ -84,8 +94,8 @@
       "annotations": {
         "whatIsThis": "A team-built campus shuttle application with student, driver, and admin interfaces, tracking, and an AI assistant.",
         "whyThisChoice": "Addresses campus shuttle coordination through a team-built application.",
-        "whatBreaks": "Repository documents DigitalOcean; Gabriel reports GKE deployment. Deployment versions are not reconciled.",
-        "whatDidILearn": "Worked on containerization, deployment, and service integration."
+        "whatBreaks": "README reports a map-marker bug and that RabbitMQ was not deployed. Deployed on both DigitalOcean and GKE (owner statement); the repository documents DigitalOcean only.",
+        "whatDidILearn": "Hands-on cloud-native work: containerizing services with Docker, running them on Kubernetes, and automating builds and deployments with GitHub Actions and Harbor."
       },
       "evidence": [
         {
@@ -96,7 +106,12 @@
         {
           "claim": "Personal contribution and assistance description",
           "sourceType": "owner_statement",
-          "reference": "Gabriel\u2019s portfolio interview, November 2026"
+          "reference": "Gabriel’s portfolio interview, November 2026"
+        },
+        {
+          "claim": "Deployment on both DigitalOcean and GKE",
+          "sourceType": "owner_statement",
+          "reference": "Gabriel’s portfolio interview, December 2026"
         }
       ],
       "metrics": [
@@ -104,49 +119,104 @@
           "name": "Intended student audience",
           "value": 2000,
           "unit": "students (2000+)",
-          "method": "Owner-reported r\u00e9sum\u00e9 result; measurement method not supplied.",
+          "method": "Owner-reported résumé result; measurement method not supplied.",
           "environment": "Not supplied",
-          "evidenceReference": "Gabriel\u2019s portfolio interview, November 2026"
+          "evidenceReference": "Gabriel’s portfolio interview, November 2026"
         },
         {
           "name": "Usage increase",
           "value": 27,
           "unit": "percent",
-          "method": "Owner-reported r\u00e9sum\u00e9 result; measurement method not supplied.",
+          "method": "Owner-reported résumé result; measurement method not supplied.",
           "environment": "Not supplied",
-          "evidenceReference": "Gabriel\u2019s portfolio interview, November 2026"
+          "evidenceReference": "Gabriel’s portfolio interview, November 2026"
         },
         {
           "name": "Uptime",
           "value": 99,
           "unit": "percent",
-          "method": "Owner-reported r\u00e9sum\u00e9 result; measurement method not supplied.",
+          "method": "Owner-reported résumé result; measurement method not supplied.",
           "environment": "Not supplied",
-          "evidenceReference": "Gabriel\u2019s portfolio interview, November 2026"
+          "evidenceReference": "Gabriel’s portfolio interview, November 2026"
         },
         {
           "name": "RAG latency reduction",
           "value": 65,
           "unit": "percent",
-          "method": "Owner-reported r\u00e9sum\u00e9 result; measurement method not supplied.",
+          "method": "Owner-reported résumé result; measurement method not supplied.",
           "environment": "Not supplied",
-          "evidenceReference": "Gabriel\u2019s portfolio interview, November 2026"
+          "evidenceReference": "Gabriel’s portfolio interview, November 2026"
         },
         {
           "name": "Location-update throughput",
           "value": 1000,
           "unit": "updates/second (1000+)",
-          "method": "Owner-reported r\u00e9sum\u00e9 result; measurement method not supplied.",
+          "method": "Owner-reported résumé result; measurement method not supplied.",
           "environment": "Not supplied",
-          "evidenceReference": "Gabriel\u2019s portfolio interview, November 2026"
+          "evidenceReference": "Gabriel’s portfolio interview, November 2026"
         }
       ],
       "limitations": [
-        "Repository documents DigitalOcean; Gabriel reports GKE deployment. Deployment versions are not reconciled.",
+        "Deployed on both DigitalOcean and GKE (owner statement); the repository documents DigitalOcean only.",
         "README reports a map-marker bug and RabbitMQ not deployed; Gabriel reports RabbitMQ throughput from his work.",
         "Specific Campus Safety usage remains unconfirmed."
       ],
       "assistance": "Team project; README discloses Copilot, Gemini, Claude and ChatGPT assistance."
+    },
+    {
+      "id": "fastflights-mcp",
+      "name": "FastFlightsMCP",
+      "summary": "A team-built MCP server, published on PyPI, that lets AI assistants search Google Flights through SearchApi.",
+      "repositoryUrl": "https://github.com/Gabbykoms/FastFlightsMCP",
+      "demoUrl": null,
+      "deliveryStatus": "deployed",
+      "completedScope": "Five MCP tools (search_airports, search_flights, search_multi_city, find_cheapest_dates, get_price_insight), published to PyPI as fastflights-mcp (releases 0.1.0 and 0.2.0, run with uvx), and a hosted deployment on Google Cloud Run with bearer-token access and daily request limits.",
+      "role": "Team member (team of three); owned distribution and hosted deployment",
+      "contributions": [
+        "Implemented search_flights and search_multi_city (team plan.md ownership and repository history).",
+        "Built the shared server and package scaffold and published releases 0.1.0 and 0.2.0 to PyPI (repository history).",
+        "Built the Cloud Run hosting: bearer-token authentication, per-caller and global daily request limits, a single gateway for billed SearchApi requests, the container image, and a caller administration script (repository history).",
+        "Teammates built search_airports, find_cheapest_dates, get_price_insight, the agent loop, and the evaluation and CI runs."
+      ],
+      "technologiesUsedPersonally": [
+        "Python",
+        "MCP Python SDK",
+        "httpx",
+        "Docker",
+        "Google Cloud Run",
+        "setuptools/PyPI"
+      ],
+      "annotations": {
+        "whatIsThis": "An MCP server that lets AI assistants such as Claude search Google Flights through SearchApi; published on PyPI and hosted on Google Cloud Run. Team project.",
+        "whyThisChoice": "It solves a real need that Gabriel and several others run into when traveling.",
+        "whatBreaks": "Hosted access uses bearer tokens that Gabriel generates and hands out manually. The project is alpha: no caching, adult passengers only, and get_price_insight has only run against recorded responses.",
+        "whatDidILearn": "Gabriel packaged and published a Python package to PyPI for the first time (0.1.0, then 0.2.0), and built an MCP tool from scratch."
+      },
+      "evidence": [
+        {
+          "claim": "Implemented scope, ownership, and limitations",
+          "sourceType": "repository",
+          "reference": "https://github.com/Gabbykoms/FastFlightsMCP"
+        },
+        {
+          "claim": "Published package",
+          "sourceType": "repository",
+          "reference": "https://pypi.org/project/fastflights-mcp/"
+        },
+        {
+          "claim": "Reasons for the project, access model, and what Gabriel learned",
+          "sourceType": "owner_statement",
+          "reference": "Gabriel’s portfolio interview, December 2026"
+        }
+      ],
+      "metrics": [],
+      "limitations": [
+        "Alpha status; caching is not implemented.",
+        "Searches are adults only.",
+        "get_price_insight has only run against recorded responses.",
+        "Hosted access depends on bearer tokens issued manually by Gabriel."
+      ],
+      "assistance": "Team project developed with Claude Code; the repository records AI-assisted stages in CLAUDE.md and saved transcripts."
     }
   ],
   "skills": [
@@ -163,6 +233,27 @@
         "bantamgo"
       ],
       "evidenceSummary": "Gabriel-authored deployment configuration commits."
+    },
+    {
+      "name": "MCP server development",
+      "projectIds": [
+        "fastflights-mcp"
+      ],
+      "evidenceSummary": "Gabriel implemented search_flights and search_multi_city and the shared server scaffold."
+    },
+    {
+      "name": "Python packaging and PyPI publishing",
+      "projectIds": [
+        "fastflights-mcp"
+      ],
+      "evidenceSummary": "Gabriel published fastflights-mcp 0.1.0 and 0.2.0 to PyPI."
+    },
+    {
+      "name": "Google Cloud Run deployment",
+      "projectIds": [
+        "fastflights-mcp"
+      ],
+      "evidenceSummary": "Gabriel-authored container, authentication, and request-limit commits for the hosted server."
     }
   ],
   "learningGoals": [
@@ -175,13 +266,18 @@
   "notYet": [
     {
       "topic": "Data pipelines",
-      "reasonDeferred": "Has not needed them yet.",
+      "reasonDeferred": "Gabriel has not had a project that demanded them yet, so he has not prioritized learning them.",
       "revisitWhen": null
     },
     {
       "topic": "Image generation tools",
-      "reasonDeferred": "Has not needed them yet.",
+      "reasonDeferred": "Used once in coursework (a Week 6 lab generating images with FLUX and checking them with a vision model). Not a focus: Gabriel’s work centers on systems and backend engineering.",
       "revisitWhen": null
+    },
+    {
+      "topic": "Compilers",
+      "reasonDeferred": "Not yet studied; Gabriel plans to learn them over the 2026–27 winter break.",
+      "revisitWhen": "Winter break 2026–27"
     }
   ]
 }

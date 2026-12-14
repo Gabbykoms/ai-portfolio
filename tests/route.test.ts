@@ -22,3 +22,14 @@ test('chat accepts browser origin matching Host and still rejects foreign origin
   assert.equal((await POST(make('http://evil.example'))).status,403);
   assert.equal((await POST(make('http://127.0.0.1:3001'))).status,403);
 });
+test('behind a TLS proxy, the configured public origin is accepted and nothing else is',async()=>{
+  // Cloud Run terminates HTTPS: the container sees http while the browser sends an https Origin.
+  const make=(origin:string)=>new Request('http://portfolio-abc.a.run.app/api/chat',{method:'POST',headers:{Host:'portfolio-abc.a.run.app',Origin:origin,'Content-Type':'application/json'},body:'{}'});
+  process.env.PUBLIC_ORIGIN='https://portfolio-abc.a.run.app';
+  try {
+    assert.equal((await POST(make('https://portfolio-abc.a.run.app'))).status,400);
+    assert.equal((await POST(make('https://evil.example'))).status,403);
+    assert.equal((await POST(make('http://portfolio-abc.a.run.app.evil.example'))).status,403);
+  } finally { delete process.env.PUBLIC_ORIGIN; }
+  assert.equal((await POST(make('https://portfolio-abc.a.run.app'))).status,403);
+});

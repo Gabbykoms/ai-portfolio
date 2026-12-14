@@ -1,0 +1,9 @@
+{
+  "directory": "eval/results/2026-12-14T03-18-10-992Z",
+  "questions": 90,
+  "codePassed": 85,
+  "knownCostUSD": 0.11943165000000001,
+  "unknownCostRows": 0,
+  "stoppedForBudget": false,
+  "budgetSpentUSD": 0.11943165000000001
+}

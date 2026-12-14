@@ -1,5 +1,39 @@
 # Portfolio implementation plan
 
+## Final submission (due December 14, 2026, 1:30 PM)
+
+Status: decisions (Cloud Run, tool on, billed adversarial run) approved by Gabriel in
+chat on December 13, 2026. Work happens on branch `portfolio-final` for review.
+
+### Order of work
+
+1. Profile content from Gabriel's own answers: revised annotations, FastFlightsMCP,
+   and the "not yet" inventory. Schema and cross-reference tests must pass.
+2. Before any billed call: expected behavior and code checks for every case in
+   `eval/questions.json`; tests first for `eval/checks.ts` and `eval/run.ts` with a
+   scripted provider. Then the approved run (two models, three runs per question).
+3. Gabriel reviews every answer; his verdicts are recorded beside the code checks in
+   `eval/CHECKS.md`. Failures stay. Choose `CHAT_MODEL` from the results.
+4. Container for Cloud Run, configurable browser-check URL, chat browser check. Gabriel
+   creates the site key with a credit limit and the Secret Manager secret. Deploy, then
+   the four checks against the live URL, recorded in `CHECKS.md`.
+5. `ANNOTATION.md`, `REVIEW.md`, pull request reviewed by the course reviewer script,
+   merge by Gabriel, current `CLAUDE.md` and README cost total, tag `portfolio-final`.
+
+### Risks
+
+- Lexical checks miss refusals that mention the forbidden word, or flag them. They
+  are heuristics; Gabriel's verdict decides.
+- The 350-token output limit truncated a reasoning model in Week 8. Record the first
+  run unchanged before tuning.
+- Cloud Run has no per-IP limit; bounded by instances, app limits, and credit limit.
+
+### Proof
+
+No-key tests ($0): checker rules, runner rows, budget stop, missing costs. Billed:
+15 questions × 2 models × 3 runs, expected about $0.80, at most four calls per
+question, stop above $3. Deployment: the four live checks.
+
 ## Week 8
 
 Status: implementation authorized in chat; 

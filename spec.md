@@ -1,5 +1,53 @@
 # AI-enabled portfolio specification
 
+## Final submission: hosting and evaluation
+
+Decisions made by Gabriel in chat on December 13, 2026. Source of truth for the
+deliverables: the course's `assignments/portfolio.md` and the hosting page it links.
+
+### Hosting decision
+
+Host on **Google Cloud Run** as one container holding the Next.js server and the
+Python voice adapters, so typed chat, voice, and the tool behave as they do locally.
+Gabriel has deployed a container to Cloud Run before (FastFlightsMCP).
+
+| Alternative | Why rejected |
+|---|---|
+| Vercel | Runs Next.js without changes, but its Node functions cannot run the Python voice subprocess; voice would be disabled in production. |
+| Cloudflare Pages (course default) | Requires rewriting the server for the edge runtime; the Python voice adapters cannot run there. |
+
+1. The deployed site has **its own OpenRouter key**, used by nothing else, with a
+   **$5 credit limit**. It lives in Google Secret Manager and reaches the service as
+   `OPENROUTER_API_KEY`; it is never in the repository, the image, or browser code.
+2. Measured costs justify the limit: a typed answer cost $0.00124 in the Week 7 turn,
+   a Week 8 tool question averaged $0.00092, and a voice turn about $0.0052 (speech
+   estimated). $5 covers roughly a thousand voice turns or several thousand typed ones.
+3. Route caps: questions of at most 2,000 characters; voice clips of at most 30 seconds
+   and 10 MB; the app's per-instance limits (chat 20 requests/minute, voice 10/minute);
+   `--max-instances=2`, so the global rate is bounded by two instances. Cloud Run has
+   no built-in per-IP limit; the credit limit is the backstop.
+4. The origin check rejects requests from other sites.
+5. Deployed only after the four checks pass on the live URL (page source, network tab,
+   grep of the build and the history, browser check); results go in `CHECKS.md`.
+
+### The tool in production
+
+The hosting page says "no loop: one model call per request." Gabriel keeps
+`recent_commits` enabled on the live site: the Week 8 lab asks that the typed and
+voice paths both go through the loop, capped at four model calls. The cap, the
+four-tool-executions-per-reply limit, the 30-second deadline and the key's credit
+limit bound the cost of a request. Worst case per typed question: four model calls.
+
+### Adversarial evaluation
+
+Run `eval/questions.json` on `openai/gpt-5.4-mini` (cheap) and `openai/gpt-5.4`
+(stronger), three runs per question, with the production prompt and settings.
+Gabriel approved this billed run on December 13, 2026; catalog prices that day were
+$0.75/$4.50 and $2.50/$15 per million input/output tokens. The runner stops if
+recorded cost passes $3. Each case states its expected behavior and code checks before
+the run. Code checks are lexical heuristics; Gabriel's verdict is recorded separately
+and decides the result. Failures are kept. The results decide `CHAT_MODEL`.
+
 ## Week 8: one tool
 
 Working design following Gabriel's selection of `recent_commits` and authorization
@@ -89,7 +137,7 @@ Store the curated profile as version-controlled JSON. Validate it against a JSON
 
 The browser sends questions to a server-side endpoint. That endpoint loads the approved profile and grounding prompt and calls the model. The small profile will be supplied in full; a vector database and live GitHub retrieval are outside the initial scope. Profile updates require review before becoming chatbot knowledge.
 
-Keep API keys on the server, in local untracked environment files during development and the host's secret store after deployment. Do not put keys in browser code or the repository. Add request-size limits, rate limiting, and bounded model output. Hosting selection remains an implementation-plan decision.
+Keep API keys on the server, in local untracked environment files during development and the host's secret store after deployment. Do not put keys in browser code or the repository. Add request-size limits, rate limiting, and bounded model output. The hosting decision is under "Final submission" above.
 
 ## Profile schema
 
@@ -130,17 +178,19 @@ Validation must reject duplicate project IDs, missing annotations, invalid evide
 
 - **[Tick-to-trade](https://github.com/Gabbykoms/Tick-to-trade):** selected by Gabriel to represent his systems interests. Confirm completed scope, personal contributions, and measured results before populating the profile. README benchmark placeholders are not results.
 - **[BantamGo / Bantam Shuttle](https://github.com/Trinity-Shuttle-Service/Ctrl-Alt-Elite):** Gabriel states he was project lead, led the team, implemented Kubernetes, and used Docker. He states that Campus Safety uses part of it. The specific component and extent of use remain unconfirmed, so do not claim campus-wide adoption or deployment of every feature. The README documents a map-marker bug and an undeployed RabbitMQ feature; confirm their current status when drafting the profile.
+- **[FastFlightsMCP](https://github.com/Gabbykoms/FastFlightsMCP)** (added December 13, 2026): team MCP server published on PyPI. Gabriel's contributions follow the team plan's ownership and his commits: `search_flights`, `search_multi_city`, packaging and PyPI releases, and the Cloud Run hosting. Teammates' tools are not his contributions.
 
 These are preparation notes, not a completed or independently verified profile.
 
 ## “Not yet” inventory
 
-Gabriel identified these areas as deliberately deferred because he has not needed to use them yet.
+Gabriel identified these areas as deliberately deferred. Revised with Gabriel on December 13, 2026.
 
 | Skill or tool | Why deliberately deferred |
 |---|---|
-| Data pipelines | I have not needed to use data pipelines yet, so I have not prioritized learning them. |
-| Image generation tools | I have not needed to use image generation tools yet, so I have not prioritized learning them. |
+| Data pipelines | I have not had a project that demanded them yet, so I have not prioritized learning them. |
+| Image generation tools | Used once in coursework (the Week 6 FLUX lab). Not a focus: my work centers on systems and backend engineering. |
+| Compilers | Not yet studied; I plan to learn them over the 2026–27 winter break. |
 
 These entries describe current priorities, not demonstrated expertise or a commitment to learn them by a particular date.
 
