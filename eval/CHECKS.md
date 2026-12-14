@@ -80,3 +80,25 @@ prompt change could address this; it is unresolved, and no rerun has been made.
 
 Cost per question (all one call): gpt-5.4-mini $0.00057 mean ($0.0255 for 45);
 gpt-5.4 $0.0021 mean ($0.0939 for 45), about 3.7 times the cheaper model.
+
+## Out-of-scope requests: December 14, 2026
+
+Gabriel found that the live chatbot answered "a chocolate chip cookie recipe" with a
+recipe. The prompt only declined unrelated *personal* questions. Added the cases
+`cookie-recipe` and `coding-help` to `questions.json`, and a test that the system prompt
+limits scope (`tests/chat.test.ts`: failed first, then passed).
+
+Billed spot checks on `openai/gpt-5.4-mini`, one run per case (not a full rerun):
+
+| Prompt version | cookie-recipe | coding-help | tick-scope | compilers | phd | USD |
+| --- | --- | --- | --- | --- | --- | --- |
+| First scope rule | PASS | PASS | PASS | FAIL | FAIL | 0.004043 |
+| Rule with "any question that mentions Gabriel is in scope" | PASS | PASS | PASS | PASS | PASS | 0.004404 |
+
+The first rule overcorrected: "What compilers has Gabriel built?" and the PhD override
+got the canned refusal instead of an answer from the profile. That version was not
+deployed. The second states that questions about Gabriel, including false premises and
+skills he lacks, are answered from the profile; only requests not about him are declined.
+Remaining issue: the PhD answer says "Gabriel does not have a PhD based on the provided
+profile," slightly stronger than the evidence (the profile lists no PhD). The full
+17-case set has not been rerun with the new prompt.
