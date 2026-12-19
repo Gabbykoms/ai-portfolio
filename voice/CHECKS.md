@@ -9,10 +9,10 @@ After implementation, the same command passed all 8 tests: perfect/case/spacing,
 ## Remaining submission evidence
 
 - Two-model transcription comparison on the two personal clips and three course fixtures, including per-call cost and latency.
-- Reference text saved in `voice/clips/expected.json` from Gabriel’s supplied questions after initial transcription. The lab’s before-transcription requirement was not met for these clips.
+- Reference text saved in `voice/clips/expected.json` from Gabriel’s supplied questions after initial transcription. The lab’s before-transcription requirement was not met for these clips. Met for two new clips on December 19; see "References written first" below.
 - Two saved spoken answers, measurements, and Gabriel's listening observations.
 - One real turn is saved in `voice/clips/voice-03.json`; actual speech cost remains unavailable; a sourced speech estimate and estimated full turn total are recorded.
-- Explicit document approvals and their actual dates; do not backdate plan approval or test commits.
+- Explicit document approvals and their actual dates; do not backdate plan approval or test commits. Done: Gabriel states that `intent/voice.md`, the Week 7 spec section and the plan were approved on November 9, 2026; the approval lines were added on December 19, 2026.
 - Automated lint, profile/API tests and mocked browser checks have passed as recorded below.
 
 ## Portfolio foundation — November 9
@@ -147,3 +147,34 @@ Known billed subtotal: **$0.0012666246**, excluding speech. Estimated speech: 26
 Audio duration: 7.62 seconds. Transcription call: 2.063 seconds. Speech: 261 characters, 348000 bytes, 1.184 seconds. Models and voice are retained in the JSON. The answer model ID and answer latency were not exported, so they cannot be established from this artifact alone.
 
 A follow-up billing lookup for the saved speech generation ID returned HTTP 404. The speech cost remains unknown, not zero; no synthesis was repeated. The displayed answer is consistent with the curated profile. This clip has no saved human reference for computing WER. Gabriel confirmed that this turn’s spoken answer played correctly and was understandable.
+
+## References written first — December 19
+
+Gabriel recorded two new clips (`clip-typesc.wav`, 6.66 s; `clip-docker.wav`, 5.04 s) and wrote their exact text. The references were committed with the recordings in `8662903` (2026-12-19 13:28:12 -0500) before either transcriber heard them. Each model then ran once per clip with `--only`, so clip-01 and clip-02 were not re-billed. Output: `transcripts-whisper-dec19.json` (13:37:11) and `transcripts-scribe-dec19.json` (13:37:23). Costs are provider-reported USD.
+
+| Model | Clip | Audio seconds | Heard | WER | Missing required phrase | Result | Cost (USD) | Call seconds |
+|---|---|---:|---|---:|---|---|---:|---:|
+| Whisper | clip-typesc.wav | 6.66 | “\*thud\* What project has Gabriel built with TypeScript?” | 0.2857 | None | Fail | 0.0000221778 | 1.079 |
+| Whisper | clip-docker.wav | 5.04 | “Does Gabriel have any proficiency with talker? It's...” | 0.2857 | docker | Fail | 0.0000167832 | 1.271 |
+| Scribe v2 | clip-typesc.wav | 6.66 | “What project has Gabriel built with TypeScript?” | 0.1429 | None | Pass | 0.000407000 | 0.692 |
+| Scribe v2 | clip-docker.wav | 5.04 | “Does Gabriel have any proficiency with Docker?” | 0.0000 | None | Pass | 0.000308000 | 0.483 |
+
+Total for these four calls: **$0.000753961**.
+
+Whisper failed both: it inserted a non-speech tag ("\*thud\*") and misheard "Docker" as "talker" with a trailing fragment. Scribe passed both, at about 18 times Whisper's cost. Both models heard "project" where the reference says "projects"; the reference was left as written. Unlike the November personal clips, these WERs are measured against text that no model had influenced.
+
+An earlier attempt at the Whisper run stalled for over three minutes, wrote no output and was stopped. It is not known whether a request reached the provider, so up to one additional Whisper call (about $0.00002) may have been billed.
+
+## Live browser check — December 19
+
+The earlier browser checks intercept `/api/voice`, so they cannot show what leaves the browser when the real server answers. `e2e/voice-live.spec.ts` mocks nothing. It is skipped unless `URL` is set, and every run is billed.
+
+Command: `URL=https://portfolio-796500093369.us-east1.run.app OUT=voice/live-browser-dec19.json npx playwright test e2e/voice-live.spec.ts`. Result: **1 passed** (12.8 s) at 2026-12-19T18:50:59Z. Chromium uploaded `clip-docker.wav` through the page's file picker, and the page showed a transcript, an answer and playable audio (`readyState` 4). The page source did not contain `sk-or`. Of the 8 requests the browser made (`voice/live-browser-dec19.json`):
+
+- none carried an `Authorization` header;
+- none went to `openrouter`;
+- one went to `/api/voice` on the deployed server, which made the provider calls.
+
+What the deployed site heard: “Does Gabriel have any proficiency with talker? It's...”. Whisper misheard "Docker" as "talker", the same error as in the offline run above; "Gabriel" was transcribed correctly. Answer: “I can only answer questions about Gabriel and his work. You could ask whether he has demonstrated skills in Docker, Kubernetes, MCP server development, or C++20.” Because "Docker" became "talker", the scope rule declined a question that was about Gabriel. That is a failure of the voice path, recorded as observed. The live site uses Whisper; Scribe transcribed this clip correctly offline but is not deployed.
+
+Costs shown on the page: transcription $0.000017, answer $0.002223, speech and total not yet reported (unknown, not zero).

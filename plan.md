@@ -84,7 +84,8 @@ cost per question with and without tools and maximum steps. Monetary estimate is
 pending catalog verification; the lab's estimate is not a measured project cost.
 Run ruff for Python and TypeScript type checking for new tools, recording findings.
 
-Status: working plan; Gabriel authorized planning and starting implementation in chat. Detailed plan approval has not been recorded.
+Status: approved.
+Approved by: Gabriel Koomson, November 9, 2026 (approval recorded in this file on December 19, 2026).
 
 ## Foundation: Gabriel's actual portfolio
 

@@ -1,0 +1,36 @@
+[
+  {
+    "text": " *thud*  What project has Gabriel built with TypeScript?",
+    "empty": false,
+    "model": "openai/whisper-large-v3-turbo",
+    "audio_seconds": 6.66,
+    "validated_seconds": 6.66,
+    "cost": 2.21778e-05,
+    "seconds": 1.079,
+    "file": "clip-typesc.wav",
+    "check": {
+      "ok": false,
+      "wer": 0.2857142857142857,
+      "missing": [],
+      "empty": false
+    }
+  },
+  {
+    "text": " Does Gabriel have any proficiency with talker?  It's...",
+    "empty": false,
+    "model": "openai/whisper-large-v3-turbo",
+    "audio_seconds": 5.04,
+    "validated_seconds": 5.039977324263038,
+    "cost": 1.67832e-05,
+    "seconds": 1.271,
+    "file": "clip-docker.wav",
+    "check": {
+      "ok": false,
+      "wer": 0.2857142857142857,
+      "missing": [
+        "docker"
+      ],
+      "empty": false
+    }
+  }
+]

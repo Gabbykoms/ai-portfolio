@@ -17,5 +17,25 @@
     ],
     "max_wer": 0.15,
     "reference_provenance": "Exact question supplied and confirmed by Gabriel after the initial live transcription."
+  },
+  {
+    "file": "clip-typesc.wav",
+    "text": "what projects has Gabriel built with Typescript?",
+    "must_contain": [
+      "Gabriel",
+      "Typescript"
+    ],
+    "max_wer": 0.15,
+    "reference_provenance": "Written by Gabriel on 2026-12-19 and committed before either transcriber heard the clip."
+  },
+  {
+    "file": "clip-docker.wav",
+    "text": "Does Gabriel have any proficiency with docker?",
+    "must_contain": [
+      "Gabriel",
+      "docker"
+    ],
+    "max_wer": 0.15,
+    "reference_provenance": "Written by Gabriel on 2026-12-19 and committed before either transcriber heard the clip."
   }
 ]
