@@ -67,6 +67,18 @@ test('endless caller stops after four model calls with the program answer', asyn
   assert.equal(result.answer,"I couldn't finish answering that in 4 steps.");
 });
 
+test('second identical call to the same repository is refused without calling GitHub again', async () => {
+  let executions=0;
+  const fake=scripted([reply(null,[call('first')]),reply(null,[call('again','recent_commits',`{ "repo": "${repo}" }`)]),reply(`Commit ${sha.slice(0,7)} fixes the parser.`)]);
+  const result=await runToolLoop(messages,{client:fake.client,tools:registry(async () => {executions++;return evidence;})});
+  const repeat=fake.requests[2].messages.at(-1)!;
+  assert.equal(executions,1);
+  assert.equal(repeat.tool_call_id,'again');
+  assert.equal(JSON.parse(repeat.content!).error.code,'duplicate_call');
+  assert.equal(result.steps,3);
+  assert.equal(result.check.supported,true);
+});
+
 test('side effect is pending and its handler never executes', async () => {
   let effects=0;
   const tools:ToolDefinition[]=[{schema:{type:'function',function:{name:'request_intro',description:'Request introduction',parameters:{type:'object',properties:{message:{type:'string'}},required:['message'],additionalProperties:false}}},sideEffect:true,execute:async () => {effects++;return {sent:true};}}];
