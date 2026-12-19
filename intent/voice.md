@@ -1,6 +1,7 @@
 # Spoken portfolio intent
 
-Status: draft based on Gabriel's request to implement his actual portfolio. Approval of this document pending review.
+Status: approved.
+Approved by: Gabriel Koomson, November 9, 2026 (approval recorded in this file on December 19, 2026).
 
 Help recruiters ask Gabriel Koomson's portfolio chatbot questions by voice and hear concise, grounded answers. Use Gabriel's real project profile, including Tick-to-trade (an individual project with AI assistance) and BantamGo (team work with Gabriel's own contributions distinguished).
 
