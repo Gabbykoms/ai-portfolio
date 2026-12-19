@@ -187,3 +187,23 @@ These are observed provider usage charges, including caching/provider routing,
 not estimates from headline prices. Tool questions averaged more than profile-only
 questions in this small run; hosting per-turn cost must include all chat calls,
 plus transcription/speech for voice. They are not matched causal benchmarks.
+
+## Misuse case added after feedback: a second identical call — December 19
+
+The original misuse tests went in with the code in a single commit, so the history
+cannot show them failing first. This case was added afterwards in two commits, each
+pushed to GitHub before the next step.
+
+- Case: the model calls `recent_commits` for `Gabbykoms/Tick-to-trade`, gets commits,
+  then repeats the same call (the same arguments with different spacing). Expected:
+  GitHub is called once; the repeat gets a `duplicate_call` result with its own call
+  ID; the answer is still checked against the first result.
+- Red, `254032b` (14:45, test only): `node --import tsx --test tools/tests/loop.test.ts`
+  ran 14 tests, 13 passed, 1 failed: the handler ran **2** times, expected **1**.
+- Green, `6925426` (14:56, code): the loop remembers successful calls for one question
+  and refuses an identical repeat without calling the tool. Failed calls may still be
+  retried. `npm test`: 46 of 46 pass; type checking passes.
+- Test adjusted in the same commit: "multiple calls each receive results; reply
+  execution limit is four" sent six identical calls, so after the fix only one ran.
+  It now sends six calls with counts 1–6, which are distinct, and still asserts that
+  four run and two get `tool_limit`.
