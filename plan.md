@@ -84,9 +84,6 @@ cost per question with and without tools and maximum steps. Monetary estimate is
 pending catalog verification; the lab's estimate is not a measured project cost.
 Run ruff for Python and TypeScript type checking for new tools, recording findings.
 
-Status: approved.
-Approved by: Gabriel Koomson, November 9, 2026 (approval recorded in this file on December 19, 2026).
-
 ## Foundation: Gabriel's actual portfolio
 
 1. Capture a curated profile in `data/profile.json` from the existing intent, repository evidence, and Gabriel's statements. Attribute BantamGo metrics to Gabriel; preserve deployment discrepancies as evidence notes. Do not invent contact details or benchmark results.
@@ -94,6 +91,9 @@ Approved by: Gabriel Koomson, November 9, 2026 (approval recorded in this file o
 3. Implement one server-side answer function using the curated profile and grounding rules. Test unsupported credentials, exaggerated project ownership, missing information, and prompt injection. Use that same function for voice answers.
 
 ## Week 7
+
+Status: approved.
+Approved by: Gabriel Koomson, November 9, 2026 (approval recorded in this file on December 19, 2026).
 
 ### Order of work
 
