@@ -36,8 +36,8 @@ question, stop above $3. Deployment: the four live checks.
 
 ## Week 8
 
-Status: implementation authorized in chat; 
-Approved by: Gabriel Koomson
+Status: approved.
+Approved by: Gabriel Koomson, November 17, 2026 (approval recorded in this file on December 19, 2026).
 
 ### Order of work
 

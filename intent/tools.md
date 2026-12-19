@@ -1,7 +1,8 @@
 # Week 8: recent commits
 
 Gabriel selected `recent_commits` and authorized starting implementation in chat.
-Detailed document review: pending. Approved by: Gabriel Koomson.
+Status: approved.
+Approved by: Gabriel Koomson, November 17, 2026 (approval recorded in this file on December 19, 2026).
 
 Visitors should be able to ask about recent activity in Gabriel's public GitHub
 repositories, starting with `Gabbykoms/Tick-to-trade`. This supplements the curated
