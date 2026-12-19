@@ -107,7 +107,7 @@ test('claim check binds commit URL to its repo and does not require profile repo
 
 test('multiple calls each receive results; reply execution limit is four', async () => {
   let executions=0;
-  const fake=scripted([reply(null,Array.from({length:6},(_,i)=>call(String(i)))),reply('Finished.')]);
+  const fake=scripted([reply(null,Array.from({length:6},(_,i)=>call(String(i),'recent_commits',JSON.stringify({repo,count:i+1})))),reply('Finished.')]);
   const result=await runToolLoop(messages,{client:fake.client,tools:registry(async () => {executions++;return evidence;})});
   const toolMessages=fake.requests[1].messages.filter(m=>m.role==='tool');
   assert.equal(executions,4);

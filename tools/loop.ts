@@ -16,6 +16,10 @@ async function recentCommitsAdapter(args:unknown, signal?:AbortSignal) {
   return recentCommits(args,(url,init) => fetch(url,{...init,signal:signal && init?.signal ? AbortSignal.any([signal,init.signal]) : signal ?? init?.signal}));
 }
 const errorResult = (code:string,message:string):ToolResult => ({error:{code,message}});
+/** Tool name plus parsed arguments, so spacing differences still count as the same call. */
+function callKey(call:ToolCall):string|null {
+  try { return call.function.name+JSON.stringify(JSON.parse(call.function.arguments)); } catch { return null; }
+}
 
 /** Side effects are always held here. Confirmation/execution belongs to a separate human flow. */
 export async function dispatchToolCall(call:ToolCall, tools:ToolDefinition[]=productionTools, signal?:AbortSignal):Promise<ToolResult> {
@@ -47,6 +51,7 @@ export async function runToolLoop(initialMessages:Message[], options:Options) {
   const messages=structuredClone(initialMessages);
   const trace:TraceEntry[]=[];
   const pending:Pending[]=[];
+  const fetched=new Set<string>(); // successful calls this question; failed ones may be retried
   let steps=0;
   let cost:number|null=0;
   const controller=new AbortController();
@@ -81,8 +86,11 @@ export async function runToolLoop(initialMessages:Message[], options:Options) {
       }
       messages.push({role:'assistant',content:typeof message.content==='string' ? message.content : null,tool_calls:calls});
       for (const [index,call] of (calls as ToolCall[]).entries()) {
+        const key=callKey(call);
         const result=index>=4 ? errorResult('tool_limit','Only four tool calls per reply are allowed. Use the results already returned.')
+          : key && fetched.has(key) ? errorResult('duplicate_call','Already fetched with the same arguments; use the earlier result.')
           : await Promise.race([dispatchToolCall(call,tools,controller.signal),deadline]);
+        if (key && !result.error) fetched.add(key);
         trace.push({step:steps,toolCallId:call.id,tool:call.function.name,arguments:call.function.arguments,result});
         if (result.pending) pending.push(result.pending);
         messages.push({role:'tool',tool_call_id:call.id,content:JSON.stringify(result)});
