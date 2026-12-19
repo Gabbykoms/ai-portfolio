@@ -164,3 +164,17 @@ Total for these four calls: **$0.000753961**.
 Whisper failed both: it inserted a non-speech tag ("\*thud\*") and misheard "Docker" as "talker" with a trailing fragment. Scribe passed both, at about 18 times Whisper's cost. Both models heard "project" where the reference says "projects"; the reference was left as written. Unlike the November personal clips, these WERs are measured against text that no model had influenced.
 
 An earlier attempt at the Whisper run stalled for over three minutes, wrote no output and was stopped. It is not known whether a request reached the provider, so up to one additional Whisper call (about $0.00002) may have been billed.
+
+## Live browser check — December 19
+
+The earlier browser checks intercept `/api/voice`, so they cannot show what leaves the browser when the real server answers. `e2e/voice-live.spec.ts` mocks nothing. It is skipped unless `URL` is set, and every run is billed.
+
+Command: `URL=https://portfolio-796500093369.us-east1.run.app OUT=voice/live-browser-dec19.json npx playwright test e2e/voice-live.spec.ts`. Result: **1 passed** (12.8 s) at 2026-12-19T18:50:59Z. Chromium uploaded `clip-docker.wav` through the page's file picker, and the page showed a transcript, an answer and playable audio (`readyState` 4). The page source did not contain `sk-or`. Of the 8 requests the browser made (`voice/live-browser-dec19.json`):
+
+- none carried an `Authorization` header;
+- none went to `openrouter`;
+- one went to `/api/voice` on the deployed server, which made the provider calls.
+
+What the deployed site heard: “Does Gabriel have any proficiency with talker? It's...”. Whisper misheard "Docker" as "talker", the same error as in the offline run above; "Gabriel" was transcribed correctly. Answer: “I can only answer questions about Gabriel and his work. You could ask whether he has demonstrated skills in Docker, Kubernetes, MCP server development, or C++20.” Because "Docker" became "talker", the scope rule declined a question that was about Gabriel. That is a failure of the voice path, recorded as observed. The live site uses Whisper; Scribe transcribed this clip correctly offline but is not deployed.
+
+Costs shown on the page: transcription $0.000017, answer $0.002223, speech and total not yet reported (unknown, not zero).

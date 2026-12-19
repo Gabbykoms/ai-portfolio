@@ -1,0 +1,47 @@
+{
+  "url": "https://portfolio-796500093369.us-east1.run.app",
+  "at": "2026-12-19T18:50:59.114Z",
+  "clip": "clip-docker.wav",
+  "transcript": " Does Gabriel have any proficiency with talker?  It's...",
+  "answer": "I can only answer questions about Gabriel and his work. You could ask whether he has demonstrated skills in Docker, Kubernetes, MCP server development, or C++20.",
+  "costs": [
+    "transcription: $0.000017",
+    "answer: $0.002223",
+    "speech: Not yet reported",
+    "total: Not yet reported"
+  ],
+  "requests": [
+    {
+      "url": "https://portfolio-796500093369.us-east1.run.app/",
+      "authorization": null
+    },
+    {
+      "url": "https://portfolio-796500093369.us-east1.run.app/_next/static/css/f7e042c3baa9360d.css",
+      "authorization": null
+    },
+    {
+      "url": "https://portfolio-796500093369.us-east1.run.app/_next/static/chunks/webpack-44d8aec3c26a0cdc.js",
+      "authorization": null
+    },
+    {
+      "url": "https://portfolio-796500093369.us-east1.run.app/_next/static/chunks/4bd1b696-c7408084347438ae.js",
+      "authorization": null
+    },
+    {
+      "url": "https://portfolio-796500093369.us-east1.run.app/_next/static/chunks/794-ceeb732a1a81bc27.js",
+      "authorization": null
+    },
+    {
+      "url": "https://portfolio-796500093369.us-east1.run.app/_next/static/chunks/main-app-1a6aaf075bf9cd72.js",
+      "authorization": null
+    },
+    {
+      "url": "https://portfolio-796500093369.us-east1.run.app/_next/static/chunks/app/page-eb70a33939af0e5b.js",
+      "authorization": null
+    },
+    {
+      "url": "https://portfolio-796500093369.us-east1.run.app/api/voice",
+      "authorization": null
+    }
+  ]
+}
