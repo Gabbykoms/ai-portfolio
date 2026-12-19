@@ -1,0 +1,34 @@
+[
+  {
+    "text": "What project has Gabriel built with TypeScript?",
+    "empty": false,
+    "model": "elevenlabs/scribe-v2",
+    "audio_seconds": 6.66,
+    "validated_seconds": 6.66,
+    "cost": 0.000406999999999926,
+    "seconds": 0.692,
+    "file": "clip-typesc.wav",
+    "check": {
+      "ok": true,
+      "wer": 0.14285714285714285,
+      "missing": [],
+      "empty": false
+    }
+  },
+  {
+    "text": "Does Gabriel have any proficiency with Docker?",
+    "empty": false,
+    "model": "elevenlabs/scribe-v2",
+    "audio_seconds": 5.04,
+    "validated_seconds": 5.039977324263038,
+    "cost": 0.000307999999999944,
+    "seconds": 0.483,
+    "file": "clip-docker.wav",
+    "check": {
+      "ok": true,
+      "wer": 0.0,
+      "missing": [],
+      "empty": false
+    }
+  }
+]

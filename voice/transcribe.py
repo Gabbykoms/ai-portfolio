@@ -14,6 +14,7 @@ def main():
     parser.add_argument('--set', type=Path)
     parser.add_argument('--model', default=STT_MODEL)
     parser.add_argument('--language')
+    parser.add_argument('--only', nargs='+', help='Run only these files from --set.')
     parser.add_argument('--out', type=Path, default=Path('voice/transcripts.json'))
     args = parser.parse_args()
     if args.out.exists():
@@ -24,6 +25,10 @@ def main():
         parser.error('Supply an audio file or --set.')
     from openrouter import OpenRouter
     entries = json.loads(args.set.read_text()) if args.set else [{'file': str(args.audio)}]
+    if args.only:
+        entries = [entry for entry in entries if entry['file'] in args.only]
+        if len(entries) != len(args.only):
+            parser.error('--only names a file that is not in --set; nothing was billed.')
     base = args.set.parent if args.set else Path('.')
     results = []
     with OpenRouter(api_key=os.environ['OPENROUTER_API_KEY'], retry_config=None) as client:
