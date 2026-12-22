@@ -37,7 +37,7 @@ question, stop above $3. Deployment: the four live checks.
 ## Week 8
 
 Status: approved.
-Approved by: Gabriel Koomson, November 17, 2026 (approval recorded in this file on December 19, 2026).
+Approved by: Gabriel Koomson, December 19, 2026.
 
 ### Order of work
 
@@ -93,7 +93,7 @@ Run ruff for Python and TypeScript type checking for new tools, recording findin
 ## Week 7
 
 Status: approved.
-Approved by: Gabriel Koomson, November 9, 2026 (approval recorded in this file on December 19, 2026).
+Approved by: Gabriel Koomson, December 19, 2026.
 
 ### Order of work
 

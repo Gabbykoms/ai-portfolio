@@ -12,7 +12,7 @@ After implementation, the same command passed all 8 tests: perfect/case/spacing,
 - Reference text saved in `voice/clips/expected.json` from Gabriel’s supplied questions after initial transcription. The lab’s before-transcription requirement was not met for these clips. Met for two new clips on December 19; see "References written first" below.
 - Two saved spoken answers, measurements, and Gabriel's listening observations.
 - One real turn is saved in `voice/clips/voice-03.json`; actual speech cost remains unavailable; a sourced speech estimate and estimated full turn total are recorded.
-- Explicit document approvals and their actual dates; do not backdate plan approval or test commits. Done: Gabriel states that `intent/voice.md`, the Week 7 spec section and the plan were approved on November 9, 2026; the approval lines were added on December 19, 2026.
+- Explicit document approvals and their actual dates; do not backdate plan approval or test commits. Done: Gabriel approved `intent/voice.md`, the Week 7 spec section and the plan on December 19, 2026, the day the approval lines were added. (Those lines first carried an earlier date, November 9; corrected December 22, 2026.)
 - Automated lint, profile/API tests and mocked browser checks have passed as recorded below.
 
 ## Portfolio foundation — November 9

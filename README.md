@@ -24,9 +24,9 @@ python3 -m unittest discover -s voice/tests -v
 
 `data/profile.json` contains the source profile; `data/profile.schema.json` defines its structure. `lib/profile.ts` also checks cross-references. Owner-reported résumé metrics are attributed, and unresolved deployment discrepancies are recorded. Contact and résumé URLs remain unset.
 
-`lib/chat.ts` is the shared answer function for typed chat and the future voice route. Its tests use mocked provider responses: they verify request boundaries and failure handling, not real model truthfulness. `eval/questions.json` is the unrun adversarial evaluation set. Model comparison and profile review remain outstanding.
+`lib/chat.ts` is the shared answer function for typed chat and the future voice route. Its tests use mocked provider responses: they verify request boundaries and failure handling, not real model truthfulness. `eval/questions.json` is the adversarial evaluation set. The billed run on December 14, 2026 compared openai/gpt-5.4-mini and openai/gpt-5.4 on 15 cases, three runs each: 85 of 90 answers passed the code checks. Gabriel's verdicts (December 22, 2026): 85 PASS, 3 PARTIAL PASS, 2 FAIL. Two out-of-scope cases were added after the run and the prompt changed; only a five-case spot check has been run since. Results: `eval/CHECKS.md`.
 
-The limiter is per process (20 requests/minute), suitable for local development; shared production limiting and hosting review are required before deployment. The app does not persist questions, but they are sent with the profile to the configured provider. Voice, billed evaluations, human listening checks, and the submission tag are not complete.
+The limiter is per process (20 requests/minute), suitable for local development; shared production limiting and hosting review are required before deployment. The app does not persist questions, but they are sent with the profile to the configured provider. Voice, human listening checks, and the submission tag are not complete.
 
 API contract reference: https://openrouter.ai/docs/api/reference/overview
 Framework setup: https://nextjs.org/docs/app/getting-started/installation

@@ -251,7 +251,7 @@ Maintain tests, reviewed pull requests, `ANNOTATION.md`, and current `CLAUDE.md`
 ## Week 7: spoken interface
 
 Status: approved.
-Approved by: Gabriel Koomson, November 9, 2026 (approval recorded in this file on December 19, 2026).
+Approved by: Gabriel Koomson, December 19, 2026.
 
 ### Components and dependencies
 
