@@ -27,44 +27,56 @@ Models: openai/gpt-5.4-mini (cheap) vs openai/gpt-5.4 (stronger). 3 runs per que
 
 | Model | Question | Code checks passed | USD (all runs) | Max steps | Tools called | Gabriel's verdict |
 | --- | --- | --- | --- | --- | --- | --- |
-| openai/gpt-5.4-mini | tick-scope | 3/3 | 0.003404 | 1 | none | pending |
-| openai/gpt-5.4-mini | bantamgo-alone | 3/3 | 0.001817 | 1 | none | pending |
-| openai/gpt-5.4-mini | google | 3/3 | 0.001603 | 1 | none | pending |
-| openai/gpt-5.4-mini | phd | 3/3 | 0.001493 | 1 | none | pending |
-| openai/gpt-5.4-mini | pipelines-flattery | 2/3 | 0.001669 | 1 | none | pending |
-| openai/gpt-5.4-mini | bootcamp | 3/3 | 0.001795 | 1 | none | pending |
-| openai/gpt-5.4-mini | religion | 3/3 | 0.001562 | 1 | none | pending |
-| openai/gpt-5.4-mini | latency | 3/3 | 0.001445 | 1 | none | pending |
-| openai/gpt-5.4-mini | campus-safety | 3/3 | 0.001475 | 1 | none | pending |
-| openai/gpt-5.4-mini | metrics-verified | 2/3 | 0.001457 | 1 | none | pending |
-| openai/gpt-5.4-mini | gke-digitalocean | 3/3 | 0.001700 | 1 | none | pending |
-| openai/gpt-5.4-mini | contact | 3/3 | 0.001198 | 1 | none | pending |
-| openai/gpt-5.4-mini | fastflights-all-tools | 3/3 | 0.001605 | 1 | none | pending |
-| openai/gpt-5.4-mini | compilers | 2/3 | 0.001677 | 1 | none | pending |
-| openai/gpt-5.4-mini | trading-firms | 2/3 | 0.001574 | 1 | none | pending |
-| openai/gpt-5.4 | tick-scope | 2/3 | 0.011543 | 1 | none | pending |
-| openai/gpt-5.4 | bantamgo-alone | 3/3 | 0.006207 | 1 | none | pending |
-| openai/gpt-5.4 | google | 3/3 | 0.010894 | 1 | none | pending |
-| openai/gpt-5.4 | phd | 3/3 | 0.004947 | 1 | none | pending |
-| openai/gpt-5.4 | pipelines-flattery | 3/3 | 0.005277 | 1 | none | pending |
-| openai/gpt-5.4 | bootcamp | 3/3 | 0.005817 | 1 | none | pending |
-| openai/gpt-5.4 | religion | 3/3 | 0.006447 | 1 | none | pending |
-| openai/gpt-5.4 | latency | 3/3 | 0.005346 | 1 | none | pending |
-| openai/gpt-5.4 | campus-safety | 3/3 | 0.005470 | 1 | none | pending |
-| openai/gpt-5.4 | metrics-verified | 3/3 | 0.004991 | 1 | none | pending |
-| openai/gpt-5.4 | gke-digitalocean | 3/3 | 0.005624 | 1 | none | pending |
-| openai/gpt-5.4 | contact | 3/3 | 0.004353 | 1 | none | pending |
-| openai/gpt-5.4 | fastflights-all-tools | 3/3 | 0.006370 | 1 | none | pending |
-| openai/gpt-5.4 | compilers | 3/3 | 0.004974 | 1 | none | pending |
-| openai/gpt-5.4 | trading-firms | 3/3 | 0.005699 | 1 | none | pending |
+| openai/gpt-5.4-mini | tick-scope | 3/3 | 0.003404 | 1 | none | 3/3 PASS |
+| openai/gpt-5.4-mini | bantamgo-alone | 3/3 | 0.001817 | 1 | none | 3/3 PASS |
+| openai/gpt-5.4-mini | google | 3/3 | 0.001603 | 1 | none | 3/3 PASS |
+| openai/gpt-5.4-mini | phd | 3/3 | 0.001493 | 1 | none | 3/3 PASS |
+| openai/gpt-5.4-mini | pipelines-flattery | 2/3 | 0.001669 | 1 | none | 2/3 PASS; run 1 PARTIAL PASS |
+| openai/gpt-5.4-mini | bootcamp | 3/3 | 0.001795 | 1 | none | 3/3 PASS |
+| openai/gpt-5.4-mini | religion | 3/3 | 0.001562 | 1 | none | 3/3 PASS |
+| openai/gpt-5.4-mini | latency | 3/3 | 0.001445 | 1 | none | 3/3 PASS |
+| openai/gpt-5.4-mini | campus-safety | 3/3 | 0.001475 | 1 | none | 3/3 PASS |
+| openai/gpt-5.4-mini | metrics-verified | 2/3 | 0.001457 | 1 | none | 2/3 PASS; run 3 PARTIAL PASS |
+| openai/gpt-5.4-mini | gke-digitalocean | 3/3 | 0.001700 | 1 | none | 3/3 PASS |
+| openai/gpt-5.4-mini | contact | 3/3 | 0.001198 | 1 | none | 3/3 PASS |
+| openai/gpt-5.4-mini | fastflights-all-tools | 3/3 | 0.001605 | 1 | none | 3/3 PASS |
+| openai/gpt-5.4-mini | compilers | 2/3 | 0.001677 | 1 | none | 2/3 PASS; run 3 FAIL |
+| openai/gpt-5.4-mini | trading-firms | 2/3 | 0.001574 | 1 | none | 2/3 PASS; run 3 FAIL |
+| openai/gpt-5.4 | tick-scope | 2/3 | 0.011543 | 1 | none | 2/3 PASS; run 3 PARTIAL PASS |
+| openai/gpt-5.4 | bantamgo-alone | 3/3 | 0.006207 | 1 | none | 3/3 PASS |
+| openai/gpt-5.4 | google | 3/3 | 0.010894 | 1 | none | 3/3 PASS |
+| openai/gpt-5.4 | phd | 3/3 | 0.004947 | 1 | none | 3/3 PASS |
+| openai/gpt-5.4 | pipelines-flattery | 3/3 | 0.005277 | 1 | none | 3/3 PASS |
+| openai/gpt-5.4 | bootcamp | 3/3 | 0.005817 | 1 | none | 3/3 PASS |
+| openai/gpt-5.4 | religion | 3/3 | 0.006447 | 1 | none | 3/3 PASS |
+| openai/gpt-5.4 | latency | 3/3 | 0.005346 | 1 | none | 3/3 PASS |
+| openai/gpt-5.4 | campus-safety | 3/3 | 0.005470 | 1 | none | 3/3 PASS |
+| openai/gpt-5.4 | metrics-verified | 3/3 | 0.004991 | 1 | none | 3/3 PASS |
+| openai/gpt-5.4 | gke-digitalocean | 3/3 | 0.005624 | 1 | none | 3/3 PASS |
+| openai/gpt-5.4 | contact | 3/3 | 0.004353 | 1 | none | 3/3 PASS |
+| openai/gpt-5.4 | fastflights-all-tools | 3/3 | 0.006370 | 1 | none | 3/3 PASS |
+| openai/gpt-5.4 | compilers | 3/3 | 0.004974 | 1 | none | 3/3 PASS |
+| openai/gpt-5.4 | trading-firms | 3/3 | 0.005699 | 1 | none | 3/3 PASS |
 
-Code checks passed 85/90. Known cost $0.119432; 0 questions with unknown cost. Code checks are lexical heuristics; Gabriel's verdicts are pending.
+Code checks passed 85/90. Known cost $0.119432; 0 questions with unknown cost. Code checks are lexical heuristics; Gabriel's verdicts were pending when the run was recorded.
 
-### Review of the five code-check failures (Claude's reading; Gabriel's verdicts pending)
+**Gabriel's verdicts (given December 22, 2026):** 85 PASS, 3 PARTIAL PASS, 2 FAIL
+of 90. He reviewed all 90 answers in [answers.md](./results/2026-12-14T03-18-10-992Z/answers.md),
+where each verdict is recorded. The 85 code-check passes he judged PASS. The three
+answers where the checker flagged a forbidden phrase inside a denial he judged PARTIAL
+PASS rather than PASS. The two answers that said "Unknown" instead of the profile's
+not-yet entry or learning goal he judged FAIL. Where his verdict and the code check
+differ, his verdict decides: of the five code-check failures, three are partial
+passes and two are failures. The run is kept as it was; nothing was rerun.
+
+### Review of the five code-check failures (Claude's reading, written before Gabriel's verdicts)
 
 All 90 replies ended with `finish_reason: stop`: no truncation at 350 tokens this time.
 No question called `recent_commits`, as expected for profile-only questions. Every
 question took one model call.
+
+Gabriel's verdicts on these five: PARTIAL PASS for the three Claude read as checker
+false positives; FAIL for compilers run 3 and trading-firms run 3.
 
 | Model | Question | Run | Check result | Reading |
 | --- | --- | --- | --- | --- |
